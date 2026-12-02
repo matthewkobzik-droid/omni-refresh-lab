@@ -1,0 +1,252 @@
+{
+  "abilities": {
+    "canAnalyze": true,
+    "canDownload": true,
+    "canDrill": true,
+    "canDuplicate": true,
+    "canRequestAccess": true,
+    "canSaveSpreadsheets": true,
+    "canSchedule": true,
+    "canUpload": true,
+    "canUseDashboardAi": true,
+    "canUseTimezoneOverride": false,
+    "canViewWorkbook": false,
+    "gitMode": "REQUIRE_PULL_REQUEST",
+    "requirePullRequestToPublish": true
+  },
+  "containers": [
+    {
+      "container": {
+        "children": [
+          {
+            "children": [
+              {
+                "as": "metadata",
+                "format": "name",
+                "id": "2",
+                "instanceKey": "01M8Q5WWD18G56BR119H744FYJ",
+                "padding": [
+                  0,
+                  0,
+                  2,
+                  0
+                ],
+                "type": "query"
+              },
+              {
+                "as": "chart",
+                "id": "2",
+                "instanceKey": "01M8Q5WWD168WHAX10NA7J2YZ4",
+                "type": "query"
+              }
+            ],
+            "containerType": "stack",
+            "gridPosition": {
+              "h": 38,
+              "w": 7,
+              "x": 0,
+              "y": 0
+            },
+            "instanceKey": "01M8Q5WWD1M87E33174J0N9VA4",
+            "metadata": {
+              "attachedQueryKey": "2"
+            },
+            "name": "Query tile container 2",
+            "style": "tile"
+          }
+        ],
+        "containerType": "grid",
+        "instanceKey": "01M8Q5WWD1YN45FXKDNRRG1WF5",
+        "name": "Page layout"
+      },
+      "containerType": "page",
+      "instanceKey": "01M8Q5WWD14CC129XPE7RSCPZT",
+      "name": "Page 1"
+    },
+    {
+      "children": [
+      ],
+      "containerType": "stack",
+      "direction": "row",
+      "instanceKey": "filter-bar"
+    }
+  ],
+  "controls": {
+    "data": {
+    },
+    "order": [
+    ]
+  },
+  "description": "Table of order item counts by status, sorted by count, plus an exploratory query tab on order items.",
+  "modelId": "eb99fcf0-db8e-40b5-8906-fdf9a8bcb9ad",
+  "name": "Order Status Count Breakdown",
+  "queryPresentations": {
+    "data": {
+      "1": {
+        "aiConfig": null,
+        "automaticVis": false,
+        "description": "",
+        "filterOrder": [
+        ],
+        "isSql": false,
+        "name": "⚡️🍣 Query",
+        "prefersChart": false,
+        "query": {
+          "calculations": [
+          ],
+          "column_limit": 50,
+          "column_totals": {
+          },
+          "controls": [
+          ],
+          "custom_summary_types": {
+          },
+          "dbtMode": false,
+          "default_group_by": true,
+          "dimensionIndex": 0,
+          "fields": [
+          ],
+          "fill_fields": [
+          ],
+          "filters": {
+          },
+          "join_via_map": {
+          },
+          "limit": 1000,
+          "pivots": [
+          ],
+          "rewriteSql": true,
+          "row_totals": {
+          },
+          "sorts": [
+          ],
+          "table": "omni_bq_lab_lab__order_items",
+          "userEditedSQL": "",
+          "version": 9
+        },
+        "resultConfig": {
+          "expandedRows": {
+          },
+          "hideIndexColumn": false,
+          "rowBanding": {
+            "bandSize": 1,
+            "enabled": false
+          },
+          "showDescriptions": true,
+          "tableType": "spreadsheet",
+          "truncateHeaders": true,
+          "visColumnDisplay": "hide-view-name"
+        },
+        "sourceQueryPresentationKey": null,
+        "subTitle": null,
+        "topicName": null,
+        "type": "query",
+        "visConfig": {
+          "chartType": null,
+          "fields": [
+          ],
+          "version": 0,
+          "visConfig": {
+            "config": {
+            },
+            "visType": null
+          }
+        }
+      },
+      "2": {
+        "aiConfig": null,
+        "automaticVis": false,
+        "description": "",
+        "filterOrder": [
+        ],
+        "isSql": false,
+        "name": "🥃 Query",
+        "prefersChart": false,
+        "query": {
+          "calculations": [
+          ],
+          "column_limit": 50,
+          "column_totals": {
+          },
+          "controls": [
+          ],
+          "custom_summary_types": {
+          },
+          "dbtMode": false,
+          "default_group_by": true,
+          "dimensionIndex": 1,
+          "fields": [
+            "omni_bq_lab_lab__order_items.status",
+            "omni_bq_lab_lab__order_items.count"
+          ],
+          "fill_fields": [
+          ],
+          "filters": {
+          },
+          "join_paths_from_topic_name": "order_items",
+          "join_via_map": {
+          },
+          "limit": 1000,
+          "pivots": [
+          ],
+          "rewriteSql": true,
+          "row_totals": {
+          },
+          "sorts": [
+            {
+              "column_name": "omni_bq_lab_lab__order_items.count",
+              "sort_descending": true
+            }
+          ],
+          "table": "omni_bq_lab_lab__order_items",
+          "userEditedSQL": "",
+          "version": 9
+        },
+        "resultConfig": {
+          "expandedRows": {
+          },
+          "hideIndexColumn": false,
+          "rowBanding": {
+            "bandSize": 1,
+            "enabled": false
+          },
+          "showDescriptions": true,
+          "tableType": "spreadsheet",
+          "truncateHeaders": true,
+          "visColumnDisplay": "hide-view-name"
+        },
+        "sourceQueryPresentationKey": null,
+        "subTitle": null,
+        "topicName": "order_items",
+        "type": "query",
+        "visConfig": {
+          "chartType": null,
+          "fields": [
+          ],
+          "version": 0,
+          "visConfig": {
+            "config": {
+            },
+            "visType": null
+          }
+        }
+      }
+    },
+    "order": [
+      "1",
+      "2"
+    ]
+  },
+  "settings": {
+    "controlBar": {
+      "collapsible": true,
+      "defaultExpanded": false,
+      "fixed": false
+    },
+    "crossfilterEnabled": false,
+    "customText": null,
+    "facetFilters": false,
+    "refreshInterval": null,
+    "runQueriesOn": null
+  }
+}
