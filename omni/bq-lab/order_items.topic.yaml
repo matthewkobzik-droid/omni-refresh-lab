@@ -1,0 +1,4 @@
+base_view: omni_bq_lab_lab__order_items
+label: Order Items
+
+joins: {}
