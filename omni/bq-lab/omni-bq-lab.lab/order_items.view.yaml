@@ -10,6 +10,9 @@ dimensions:
   delivered_at: {}
   returned_at: {}
   sale_price: {}
+  lab_note_1: {}
+  lab_note_2: {}
+  lab_note_3: {}
 
   id:
     format: ID
