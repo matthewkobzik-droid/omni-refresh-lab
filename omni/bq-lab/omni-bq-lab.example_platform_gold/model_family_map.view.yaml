@@ -1,0 +1,13 @@
+# Reference this view as omni_bq_lab_example_platform_gold__model_family_map
+catalog: omni-bq-lab
+schema: example_platform_gold
+table_name: model_family_map
+
+dimensions:
+  model_key: {}
+  model_family_group: {}
+  model_family_group_display: {}
+
+measures:
+  count:
+    aggregate_type: count

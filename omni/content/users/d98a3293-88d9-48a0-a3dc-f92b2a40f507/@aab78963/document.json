@@ -1,0 +1,264 @@
+{
+  "abilities": {
+    "canAnalyze": true,
+    "canDownload": true,
+    "canDrill": true,
+    "canDuplicate": true,
+    "canRequestAccess": true,
+    "canSaveSpreadsheets": true,
+    "canSchedule": true,
+    "canUpload": true,
+    "canUseDashboardAi": true,
+    "canUseTimezoneOverride": false,
+    "canViewWorkbook": false,
+    "gitMode": "REQUIRE_PULL_REQUEST",
+    "requirePullRequestToPublish": true
+  },
+  "app": {
+    "url": "/api/v2/documents/aab78963/app"
+  },
+  "description": "Bar and line combo chart of weekly active users, active user share, and total tokens by model family group, filtered by usage day.",
+  "modelId": "eb99fcf0-db8e-40b5-8906-fdf9a8bcb9ad",
+  "name": "Weekly Active Users and Token Usage by Model Family",
+  "queryPresentations": {
+    "data": {
+      "1": {
+        "aiConfig": null,
+        "automaticVis": true,
+        "description": "",
+        "filterOrder": [
+          "omni_bq_lab_example_platform_gold__fact_product_usage_daily.usage_day"
+        ],
+        "isSql": false,
+        "name": "⚡️🍣 Query",
+        "prefersChart": true,
+        "query": {
+          "calculations": [
+            {
+              "calc_name": "active_users_percent_of_total_1",
+              "format": "percent_2",
+              "label": "Active Users Percent Of Total",
+              "original_formula": "=B2 / SUM(B:B)",
+              "outside_pivot": false,
+              "sql_expression": {
+                "operands": [
+                  {
+                    "field_name": "omni_bq_lab_example_platform_gold__fact_product_usage_daily.active_users",
+                    "type": "field"
+                  },
+                  {
+                    "operands": [
+                      {
+                        "operands": [
+                          {
+                            "field_name": "omni_bq_lab_example_platform_gold__fact_product_usage_daily.active_users",
+                            "type": "field"
+                          },
+                          {
+                            "string_value": "-536870911",
+                            "type": "literal",
+                            "value": -536870911
+                          },
+                          {
+                            "string_value": "0",
+                            "type": "literal",
+                            "value": 0
+                          },
+                          {
+                            "string_value": "1073741823",
+                            "type": "literal",
+                            "value": 1073741823
+                          },
+                          {
+                            "string_value": "1",
+                            "type": "literal",
+                            "value": 1
+                          }
+                        ],
+                        "operator": "Omni.OMNI_OFFSET_MULTI",
+                        "type": "call"
+                      }
+                    ],
+                    "operator": "Omni.OMNI_FX_SUM",
+                    "type": "call"
+                  }
+                ],
+                "operator": "Omni.OMNI_FX_SAFE_DIVIDE",
+                "type": "call"
+              },
+              "swallow_errors": true,
+              "type": "call"
+            }
+          ],
+          "column_limit": 50,
+          "column_totals": {
+            "::total::": {
+              "type": "aggregation"
+            },
+            "omni_bq_lab_example_platform_gold__fact_product_usage_daily.usage_day[week]": {
+              "type": "aggregation"
+            }
+          },
+          "custom_summary_types": {
+            "active_users_percent_of_total_1": "SUM"
+          },
+          "dbtMode": false,
+          "default_group_by": true,
+          "fields": [
+            "omni_bq_lab_example_platform_gold__fact_product_usage_daily.usage_day[week]",
+            "omni_bq_lab_example_platform_gold__fact_product_usage_daily.active_users",
+            "active_users_percent_of_total_1",
+            "omni_bq_lab_example_platform_gold__fact_product_usage_daily.total_tokens_sum",
+            "omni_bq_lab_example_platform_gold__model_family_map.model_family_group_display"
+          ],
+          "fill_fields": [
+          ],
+          "filters": {
+            "omni_bq_lab_example_platform_gold__fact_product_usage_daily.usage_day": {
+              "isFiscal": false,
+              "is_negative": false,
+              "kind": "BETWEEN",
+              "left_side": "2026-01-01",
+              "offset_interval_string": null,
+              "right_side": "2026-11-21",
+              "type": "date",
+              "ui_type": "BETWEEN"
+            }
+          },
+          "join_paths_from_topic_name": "product_analytics",
+          "join_via_map": {
+          },
+          "limit": 1000,
+          "pivots": [
+          ],
+          "rewriteSql": true,
+          "row_totals": {
+          },
+          "sorts": [
+            {
+              "column_name": "omni_bq_lab_example_platform_gold__fact_product_usage_daily.usage_day[week]",
+              "sort_descending": false
+            }
+          ],
+          "table": "omni_bq_lab_example_platform_gold__fact_product_usage_daily",
+          "userEditedSQL": "",
+          "version": 9
+        },
+        "resultConfig": {
+          "columnFormats": {
+            "active_users_percent_of_total_1": {
+              "align": "right"
+            },
+            "omni_bq_lab_example_platform_gold__fact_product_usage_daily.active_users": {
+              "align": "right"
+            },
+            "omni_bq_lab_example_platform_gold__fact_product_usage_daily.total_tokens_sum": {
+              "align": "right"
+            },
+            "omni_bq_lab_example_platform_gold__fact_product_usage_daily.usage_day[month]": {
+              "align": "left"
+            },
+            "omni_bq_lab_example_platform_gold__model_family_map.model_family_group_display": {
+              "align": "left"
+            }
+          },
+          "expandedRows": {
+          },
+          "hideIndexColumn": false,
+          "rowBanding": {
+            "bandSize": 1,
+            "enabled": false
+          },
+          "showDescriptions": true,
+          "tableType": "spreadsheet",
+          "truncateHeaders": true,
+          "visColumnDisplay": "hide-view-name"
+        },
+        "sourceQueryPresentationKey": null,
+        "subTitle": null,
+        "topicName": "product_analytics",
+        "type": "query",
+        "visConfig": {
+          "chartType": "barLine",
+          "fields": [
+            "omni_bq_lab_example_platform_gold__model_family_map.model_family_group_display",
+            "omni_bq_lab_example_platform_gold__fact_product_usage_daily.active_users",
+            "active_users_percent_of_total_1",
+            "omni_bq_lab_example_platform_gold__fact_product_usage_daily.total_tokens_sum",
+            "omni_bq_lab_example_platform_gold__fact_product_usage_daily.usage_day[week]"
+          ],
+          "version": 0,
+          "visConfig": {
+            "config": {
+              "_dependentAxis": "y",
+              "behaviors": {
+                "stackMultiMark": false,
+                "useLayerCompiler": true
+              },
+              "configType": "cartesian",
+              "series": [
+                {
+                  "field": {
+                    "name": "omni_bq_lab_example_platform_gold__fact_product_usage_daily.active_users"
+                  },
+                  "mark": {
+                    "type": "bar"
+                  },
+                  "yAxis": "y"
+                },
+                {
+                  "field": {
+                    "name": "omni_bq_lab_example_platform_gold__fact_product_usage_daily.total_tokens_sum"
+                  },
+                  "manual": true,
+                  "mark": {
+                    "type": "line"
+                  },
+                  "yAxis": "y2"
+                }
+              ],
+              "tooltip": [
+                {
+                  "field": {
+                    "name": "omni_bq_lab_example_platform_gold__model_family_map.model_family_group_display"
+                  }
+                },
+                {
+                  "field": {
+                    "name": "omni_bq_lab_example_platform_gold__fact_product_usage_daily.active_users"
+                  }
+                },
+                {
+                  "field": {
+                    "name": "active_users_percent_of_total_1"
+                  }
+                },
+                {
+                  "field": {
+                    "name": "omni_bq_lab_example_platform_gold__fact_product_usage_daily.total_tokens_sum"
+                  }
+                },
+                {
+                  "field": {
+                    "name": "omni_bq_lab_example_platform_gold__fact_product_usage_daily.usage_day[week]"
+                  }
+                }
+              ],
+              "version": 0,
+              "x": {
+                "field": {
+                  "name": "omni_bq_lab_example_platform_gold__fact_product_usage_daily.usage_day[week]"
+                },
+                "manual": true
+              }
+            },
+            "visType": "basic"
+          }
+        }
+      }
+    },
+    "order": [
+      "1"
+    ]
+  }
+}
