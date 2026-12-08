@@ -1,0 +1,26 @@
+# Reference this view as omni_bq_lab_example_platform_gold__fact_product_usage_daily
+catalog: omni-bq-lab
+schema: example_platform_gold
+table_name: fact_product_usage_daily
+
+dimensions:
+  usage_day: {}
+  email_domain: {}
+  model: {}
+  modality: {}
+  usage_type: {}
+  unit: {}
+  usage_value: {}
+  requests: {}
+  total_tokens: {}
+  events: {}
+
+  account_id:
+    format: ID
+
+  user_id:
+    format: ID
+
+measures:
+  count:
+    aggregate_type: count
