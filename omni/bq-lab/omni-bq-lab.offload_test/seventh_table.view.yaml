@@ -1,0 +1,15 @@
+# Reference this view as omni_bq_lab_offload_test__seventh_table
+catalog: omni-bq-lab
+schema: offload_test
+table_name: seventh_table
+
+dimensions:
+  note: {}
+
+  id:
+    format: ID
+    primary_key: true
+
+measures:
+  count:
+    aggregate_type: count

@@ -1,0 +1,4 @@
+base_view: omni_bq_lab_offload_test__seventh_table
+label: Seventh Table
+
+joins: {}
